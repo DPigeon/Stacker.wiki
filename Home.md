@@ -19,13 +19,16 @@ sequenceDiagram
     participant Game
     participant SoundAPI
     participant Firebase
-    User->>WebApp: Button
-    WebApp->>Game: WebSocket
-    Game->>SoundAPI: WebSocket
-    SoundAPI->>Game: WebSocket
-    Game->>WebApp: WebSocket
-    Firebase->>Game: getScore()
-    Game->>Firebase: addUser()
-    WebApp->>Firebase: getScore()
+    WebApp->>Game: ws[connect]
+    Game->>SoundAPI: ws[connect]
+    Game->>Firebase: connect
+    User->>WebApp: Button(stack)
+    WebApp->>Game: ws[stack]
+    Game->>SoundAPI: ws[sendAndEmit]
+    Game->>WebApp: ws[updateUI]
+    Game->>Firebase: addUser
+    Firebase->>Game: getScore
+    User->>WebApp: Navigate(HighScores)
+    WebApp->>Firebase: getScore
     
 ```
