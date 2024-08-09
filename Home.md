@@ -1,34 +1,23 @@
-**Flow Diagram**
-
-```mermaid
-graph TD;
-    Game-->SoundAPI;
-    SoundAPI-->Game;
-    Game-->Firebase;
-    Firebase-->Game;
-    Game-->WebApp;
-    WebApp-->Game
-    Firebase-->WebApp;
-    User-->WebApp;
-```
-**Sequence Diagram**
+**Stacker Sequence Diagram**
 ```mermaid
 sequenceDiagram
     participant User
-    participant WebApp
+    participant GameWebApp
     participant Game
+    participant SoundWebApp
     participant SoundAPI
     participant Firebase
-    WebApp->>Game: ws[connect]
+    GameWebApp->>Game: ws[connect]
     Game->>SoundAPI: ws[connect]
     Game->>Firebase: connect
-    User->>WebApp: Button(stack)
-    WebApp->>Game: ws[stack]
+    User->>GameWebApp: Button(stack)
+    GameWebApp->>Game: ws[stack]
     Game->>SoundAPI: ws[sendAndEmit]
-    Game->>WebApp: ws[updateUI]
+    Game->>GameWebApp: ws[updateUI]
     Game->>Firebase: addUser
     Firebase->>Game: getScore
-    User->>WebApp: Navigate(HighScores)
-    WebApp->>Firebase: getScore
-    
+    User->>GameWebApp: Navigate(HighScores)
+    GameWebApp->>Firebase: getScore
+    User->>SoundWebApp: Slider(volume)
+    SoundWebApp->>SoundAPI: updateVolume
 ```
